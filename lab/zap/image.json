@@ -1,0 +1,6 @@
+{
+  "image": "ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af",
+  "source_tag_at_preparation": "ghcr.io/zaproxy/zaproxy:stable",
+  "checked_date": "2026-11-16",
+  "note": "Mentor ponovo provjerava izdanje prije nastave. Digest se ne mijenja izmedju prije/poslije skena."
+}

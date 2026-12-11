@@ -1,0 +1,10 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "Praksa04 - iskljucivo lokalni API", "version": "1.0"},
+  "servers": [{"url": "http://app:8080"}],
+  "paths": {
+    "/api/public": {"get": {"operationId": "publicRead", "responses": {"200": {"description": "Javni probni podaci"}}}},
+    "/api/private": {"get": {"operationId": "privateRead", "security": [{"labBearer": []}], "responses": {"200": {"description": "Odobreni probni podaci"}, "401": {"description": "Nema validnog tokena"}}}}
+  },
+  "components": {"securitySchemes": {"labBearer": {"type": "http", "scheme": "bearer"}}}
+}

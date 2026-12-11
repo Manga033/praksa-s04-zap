@@ -1,0 +1,25 @@
+name: Sedmica 04 - regresioni test popravki
+on:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  popravke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Preuzmi kod
+        uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+        with:
+          persist-credentials: false
+      - name: Napadi i legitimni zahtjevi nad lokalnom prodavnicom
+        run: python3 lab/popravke/provjera.py --zadatak S1 S2 S3 --output rad/popravke-ci.json
+      - name: Sacuvaj izvjestaj i kada provjera padne
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: popravke-sedmica04
+          path: rad/popravke-ci.json
+          if-no-files-found: error
+          retention-days: 7

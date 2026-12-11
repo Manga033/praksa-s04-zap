@@ -1,0 +1,35 @@
+name: Sedmica 04 - ZAP
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: Normalan ili namjerno nedostupan lokalni servis
+        type: choice
+        options: [normal, unavailable]
+        default: normal
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  zap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Preuzmi kod
+        uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+        with:
+          persist-credentials: false
+      - name: Preuzmi odredjenu sliku
+        run: python3 lab/ci/preuzmi_sliku.py
+      - name: Lokalni ZAP Baseline i odluka
+        env:
+          LAB04_SCENARIO: ${{ inputs.scenario || 'normal' }}
+        run: python3 lab/zap_lab.py baseline --output rad/ci-web --scenario "$LAB04_SCENARIO"
+      - name: Sacuvaj nalaze i raspolozive logove
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: zap-sedmica04
+          path: rad/ci-web/
+          if-no-files-found: error
+          retention-days: 7
